@@ -1,0 +1,19 @@
+# =============================================================================
+# Example — copy to sdkconfig.ha_panel.defaults for factory credentials only.
+# Do NOT bake customer LAN IPs here. Prefer homeassistant.local + mDNS / NVS.
+# On-device: Network page → HA host / IP → Save (writes NVS, no reflash).
+# After edit: idf.py reconfigure build flash
+# =============================================================================
+
+CONFIG_APP_FEATURE_HA_MQTT=y
+# CONFIG_APP_FEATURE_MQTT is not set
+
+# MQTT=1883 only. ha core info "port: 80" is HTTP UI — do NOT put :80 here.
+CONFIG_APP_HA_MQTT_URI="mqtt://homeassistant.local:1883"
+# Leave empty for production; customer enters Mosquitto user/pass on Network page.
+CONFIG_APP_HA_MQTT_USER=""
+CONFIG_APP_HA_MQTT_PASSWORD=""
+CONFIG_APP_HA_MQTT_DEVICE_ID="sm43p-ha"
+
+# CONFIG_APP_FEATURE_BLE is not set
+# CONFIG_APP_FEATURE_MESH is not set

@@ -1,0 +1,26 @@
+# =============================================================================
+# HA-first overlay — 量产不要写死客户局域网 IP
+# =============================================================================
+# Broker 解析顺序（固件运行时）：
+#   1) NVS ha_mqtt/uri（wifi_ha_mqtt_config_set 写入）
+#   2) 本文件 / Kconfig 默认
+#   3) *.local → mDNS 解析为当前 LAN 的 IPv4
+
+# 文档：docs/HA_MQTT_DYNAMIC_BROKER.md 、 docs/CUSTOMER_PATHS.md
+# =============================================================================
+
+CONFIG_APP_FEATURE_HA_MQTT=y
+# CONFIG_APP_FEATURE_MQTT is not set
+
+CONFIG_APP_HA_MQTT_URI="mqtt://homeassistant.local:1883"
+# MQTT 账号 ≠ HA 网页登录。留给客户在「网络」页填写（与 Mosquitto 用户一致）。
+# 匿名 Broker 可留空；HA 官方 Mosquitto 加载项通常要账号。
+CONFIG_APP_HA_MQTT_USER=""
+CONFIG_APP_HA_MQTT_PASSWORD=""
+# 稳定 device_id（与早期可用的 HA 仪表盘一致）。多机再开 MAC_SUFFIX。
+CONFIG_APP_HA_MQTT_DEVICE_ID="sm43p-ha"
+# CONFIG_APP_HA_MQTT_DEVICE_ID_MAC_SUFFIX is not set
+# CONFIG_APP_HA_MQTT_ENTITY_AVAILABILITY is not set
+
+# CONFIG_APP_FEATURE_BLE is not set
+# CONFIG_APP_FEATURE_MESH is not set

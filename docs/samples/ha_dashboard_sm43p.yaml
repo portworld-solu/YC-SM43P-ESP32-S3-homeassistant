@@ -1,0 +1,76 @@
+# Sample Home Assistant dashboard for SM43P Hub Panel (MQTT Discovery).
+# How to use (L0/L1):
+#   1. HA → Overview → Edit dashboard → Raw configuration editor
+#      (or create a new dashboard and paste views)
+#   2. Replace entity_id prefixes if your device_id is not sm43p-ha
+#   3. Room/entity names may be Chinese or English depending on panel language
+#
+# This is a starting template — adjust entity_ids after checking
+# Settings → Devices → SM43P Hub Panel → entities list.
+
+title: SM43P Home
+views:
+  - title: Hub
+    path: sm43p-hub
+    cards:
+      - type: entities
+        title: SM43P Hub
+        entities:
+          - entity: sensor.sm43p_ha_indoor_temperature
+          - entity: sensor.sm43p_ha_indoor_humidity
+          - entity: sensor.sm43p_ha_power
+          - entity: select.sm43p_ha_scene_mode
+          - entity: select.sm43p_ha_panel_room
+          - entity: switch.sm43p_ha_armed
+      - type: horizontal-stack
+        cards:
+          - type: button
+            name: Home
+            tap_action:
+              action: call-service
+              service: button.press
+              target:
+                entity_id: button.sm43p_ha_scene_home
+          - type: button
+            name: Away
+            tap_action:
+              action: call-service
+              service: button.press
+              target:
+                entity_id: button.sm43p_ha_scene_away
+          - type: button
+            name: Sleep
+            tap_action:
+              action: call-service
+              service: button.press
+              target:
+                entity_id: button.sm43p_ha_scene_sleep
+          - type: button
+            name: All off
+            tap_action:
+              action: call-service
+              service: button.press
+              target:
+                entity_id: button.sm43p_ha_scene_alloff
+
+  - title: Living
+    path: sm43p-living
+    cards:
+      - type: entities
+        title: Living room (edit entity_ids to match your discovery names)
+        entities:
+          - light.main_light
+          - light.light_strip
+          - cover.curtain
+          - climate.ac
+
+  - title: Help
+    path: sm43p-help
+    cards:
+      - type: markdown
+        content: |
+          ## SM43P + Home Assistant
+          - Panel must be on the same LAN as HA
+          - Mosquitto addon must be running (port **1883**)
+          - If entities show unavailable: check panel MQTT broker IP
+          - Docs: `docs/CUSTOMER_PATHS.md`
