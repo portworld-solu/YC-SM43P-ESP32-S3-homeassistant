@@ -1,6 +1,6 @@
-# 项目分析与优化路线图
+﻿# 项目分析与优化路线图
 
-基于当前 `this repository` + HA MQTT 实测结论（2026-11）。
+基于当前本仓库 + HA MQTT 实测结论（2026-11）。
 
 ---
 
@@ -8,7 +8,7 @@
 
 | 维度 | 状态 |
 |------|------|
-| 显示 / Hub UI | 成熟（共享 `customer_sdk`） |
+| 显示 / Hub UI | 成熟（本树自包含；可与 SDK 单向同步） |
 | HA MQTT Discovery | 可用（Hub + 4 房间 + light/cover/climate…） |
 | 量产可交付性 | **弱**：Broker IP 烧进固件，HA IP 一变实体全「不可用」 |
 | L0 客户自助 | **不足**：无法自己改服务器地址 |
@@ -39,13 +39,14 @@
 | 屏上 Broker（网络页） | **已做** | Host/IP + 保存并连接 / 自动发现 + 状态行 | L0 |
 | GOT_IP 重解析 | **已做** | 换 Wi‑Fi/ETH 后 `on_netif_got_ip` → RESTART | L0 |
 | 配网引导强化 | 待做 | 首次开机强制 Wi‑Fi；失败可重试 | L0 |
-| 出厂 defaults **无真实密码** | 部分 | example 已去密；产线勿提交真实密码 | 安全 |
+| 出厂 defaults **无真实密码** | **已做** | defaults/example 空账号；屏上填写 | 安全 |
+| 设置 → **系统信息**（最后一项） | **已做** | 见 [SYSTEM_CONFIG_TABLE.md](./SYSTEM_CONFIG_TABLE.md)、仿写参照 [HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md](./HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md) | L0/L1 |
 
 ### P1 — 体验与售后
 
 | 项 | 说明 |
 |----|------|
-| 屏上状态条 | 网络页已有 HA 在线/URI；可再扩 Wi‑Fi/ETH 总览 |
+| 屏上状态条 | 网络页 + 系统页已有 HA/设备快照；可再扩首页总览 |
 | 英文用户包 | L0 PDF + 实体一页表 + Dashboard YAML |
 | 旧 Discovery 清理策略文档化 + 一键「重新发布」 | 减少「不可用」投诉 |
 | `ha_lan_probe` 脚本随交付给 L1 | 测 :80/:1883 |

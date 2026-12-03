@@ -1,4 +1,4 @@
-# HA / MQTT 排障手册（YC-SM43P Home Assistant）
+﻿# HA / MQTT 排障手册（本仓库）
 
 以后再出现「浏览器打不开 / 面板连不上 HA / 超时重连」，按本文顺序查。  
 相关短文可作附录，**以本文为准**。
@@ -103,7 +103,7 @@ E ha_mqtt: mqtt error uri=mqtt://192.168.35.46:1883 — TCP/TLS ...
 
 | 原因 | 处理 |
 |------|------|
-| 烧的是 `customer_sdk` 且 Bemfa 开着 | 改用 **`this repository`** 编译烧录 |
+| 烧的是 `customer_sdk` 且 Bemfa 开着 | 改用 **本仓库固件** 编译烧录 |
 | sdkconfig 未关巴法 | `# CONFIG_APP_FEATURE_MQTT is not set` + `CONFIG_APP_FEATURE_HA_MQTT=y` |
 
 正确启动日志应类似：
@@ -189,7 +189,7 @@ idf.py reconfigure build flash monitor
 |------|------|------|------|
 | 2026-11-05 | 浏览器打不开；8123 FAIL；1883 后通 | UI 在 **:80**，误测 8123 | 用 `http://IP/`；`ha core info` → port |
 | 2026-11-05 | Observer Healthy，以为 MQTT 好了 | 4357 ≠ 1883 | 装/开 Mosquitto，测 1883 |
-| 2026-11-06 | `bemfa_mqtt` + heap 耗尽 | 烧了巴法工程 | 改 `this repository`，关 Bemfa |
+| 2026-11-06 | `bemfa_mqtt` + heap 耗尽 | 烧了巴法工程 | 改烧本仓库固件，关 Bemfa |
 | 2026-11-06 | `ha_mqtt` timeout → `.46` | HA 迁到 `192.168.3.136`，面板在 `.35` | 同网段；后 HA 回到 `.57`，URI 改为 `.57` |
 | 2026-11-06 | 日志已提示 URI=`.46` 仍超时 | 固件未改 IP / 未重烧 | URI=`mqtt://192.168.35.57:1883` 后 flash |
 

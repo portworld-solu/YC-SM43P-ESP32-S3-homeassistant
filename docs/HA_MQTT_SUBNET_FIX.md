@@ -1,4 +1,4 @@
-# HA MQTT `select() timeout` — 网段不一致（2026-11-06）
+﻿# HA MQTT `select() timeout` — 网段不一致（2026-11-06）
 
 > 总手册：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)（§3.2 / §6）
 
@@ -66,7 +66,7 @@ CONFIG_APP_HA_MQTT_URI="mqtt://192.168.3.136:1883"
 | `sdkconfig` | 关 | 开 |
 | `customer_sdk/sdkconfig` | **已改为关** | **已改为开** |
 
-请从 **`this repository`** 编译烧录，确认无 `bemfa_mqtt` 日志。
+请从 **本仓库** 编译烧录，确认无 `bemfa_mqtt` 日志。
 
 ## 浏览器
 

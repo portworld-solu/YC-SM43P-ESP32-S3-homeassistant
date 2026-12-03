@@ -10,8 +10,10 @@ extern "C" {
 void hub_build_settings(lv_obj_t *parent);
 void hub_build_schedule(lv_obj_t *parent);
 void hub_build_hvac(lv_obj_t *parent);
-/** T/RH offset — opened from Settings → System. */
+/** T/RH offset — opened from Settings. */
 void hub_build_sensor_cal(lv_obj_t *parent);
+/** Device / firmware / feature flags / live config — Settings → System. */
+void hub_build_system(lv_obj_t *parent);
 
 #ifdef __cplusplus
 }

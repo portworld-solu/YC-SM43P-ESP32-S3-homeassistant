@@ -26,6 +26,7 @@ void hub_theme_build(lv_obj_t *parent, hub_route_t route)
     case HUB_ROUTE_HVAC: hub_build_hvac(parent); break;
     case HUB_ROUTE_POINTS: hub_build_points(parent); break;
     case HUB_ROUTE_STANDBY: hub_build_standby(parent); break;
+    case HUB_ROUTE_SYSTEM: hub_build_system(parent); break;
     default: build_home(parent); break;
     }
 }

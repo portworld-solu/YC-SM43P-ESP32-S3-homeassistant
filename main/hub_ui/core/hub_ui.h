@@ -22,8 +22,9 @@ typedef enum {
     HUB_ROUTE_ROOM_EDIT,
     HUB_ROUTE_ROOM_MB_EDIT, /**< per-widget Modbus binding editor */
     HUB_ROUTE_APPLIANCES,
-    HUB_ROUTE_SENSOR_CAL, /**< T/RH sensor offset (settings → System) */
+    HUB_ROUTE_SENSOR_CAL, /**< T/RH sensor offset */
     HUB_ROUTE_STANDBY,
+    HUB_ROUTE_SYSTEM, /**< device / firmware / features / config (settings last) */
     HUB_ROUTE_COUNT
 } hub_route_t;
 

@@ -41,6 +41,8 @@ set(MAIN_REQUIRES
         spiffs
         gui_task
         app_health
+        esp_app_format
+        spi_flash
 )
 
 # --- Open-layer sources by concern ---

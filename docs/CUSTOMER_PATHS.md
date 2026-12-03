@@ -1,7 +1,6 @@
 # 客户路径总览 / Customer Paths
 
-本页帮助你选择正确文档。仓库：**[YC-SM43P-ESP32-S3-homeassistant](https://github.com/portworld-solu/YC-SM43P-ESP32-S3-homeassistant)**。  
-面板固件是 **Home Assistant MQTT 设备**（不是 ESPHome）。
+本页帮助你选择正确文档。面板固件是 **Home Assistant MQTT 设备**（不是 ESPHome）。
 
 This page helps you pick the right guide. The panel is an **HA MQTT device** (not ESPHome).
 
@@ -19,7 +18,8 @@ This page helps you pick the right guide. The panel is an **HA MQTT device** (no
 **动态 Broker（勿写死 IP）**：[HA_MQTT_DYNAMIC_BROKER.md](./HA_MQTT_DYNAMIC_BROKER.md)  
 **浏览器没效果**：[VERIFY_HA_BROWSER.md](./VERIFY_HA_BROWSER.md)  
 实体说明：[HA_UI_ENTITIES.md](./HA_UI_ENTITIES.md)  
-连不上时：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)
+连不上时：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)  
+系统信息 / 配置表：[SYSTEM_CONFIG_TABLE.md](./SYSTEM_CONFIG_TABLE.md) · 仿写设置子页：[HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md](./HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md)
 
 ---
 

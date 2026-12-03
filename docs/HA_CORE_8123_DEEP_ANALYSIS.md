@@ -1,4 +1,4 @@
-# HA UI 端口分析（更正：Core 在 :80）
+﻿# HA UI 端口分析（更正：Core 在 :80）
 
 > 总手册：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)（§1 / §3.1）
 
@@ -54,7 +54,7 @@ http:
 ## 现在该做的验收
 
 ```powershell
-cd e:\show\lvglframe\customer_ha_panel\tools
+cd YC-SM43P-ESP32-S3-homeassistant\tools
 .\ha_lan_probe.ps1
 # 期望: VERDICT: Core UI + MQTT OK. Browser: http://192.168.35.46/
 ```

@@ -1,4 +1,4 @@
-# L1 — 集成商 / 轻度技术用户指南
+﻿# L1 — 集成商 / 轻度技术用户指南
 
 **Audience:** installers, electricians, power users who can edit config and flash firmware, but do not rewrite the product.  
 **Goal:** deploy multiple homes, point each panel at the local HA, customize dashboards and MQTT identity.
@@ -48,11 +48,8 @@ CONFIG_APP_HA_MQTT_PASSWORD="********"
 CONFIG_APP_HA_MQTT_DEVICE_ID="sm43p-ha"
 ```
 
-面板在 **当前 Wi‑Fi 或以太网** 上用 mDNS 解析 `homeassistant.local`。  
-出厂默认 `device_id=sm43p-ha`（稳定、便于样板仪表盘）。多机部署时：
-
-- 打开 `CONFIG_APP_HA_MQTT_DEVICE_ID_MAC_SUFFIX`，或  
-- 每台烧录不同的 `CONFIG_APP_HA_MQTT_DEVICE_ID`
+面板在 **当前 Wi‑Fi 或以太网** 上用 mDNS 解析 `homeassistant.local`；  
+`device_id` 运行时自动加 MAC 后缀并写入 NVS（多机不必手改）。
 
 仅当客户网络无 mDNS 时，再 NVS 写入固定 IP（**免重烧**）：
 
@@ -61,7 +58,7 @@ wifi_ha_mqtt_config_set("mqtt://192.168.1.50:1883", "panel", "secret");
 wifi_ha_mqtt_client_apply_config_and_restart();
 ```
 
-量产烧录：
+量产烧录仍用：
 
 ```powershell
 cd YC-SM43P-ESP32-S3-homeassistant

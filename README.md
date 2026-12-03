@@ -21,7 +21,7 @@ Open-source panel firmware pre-tuned for Home Assistant: Hub LVGL UI on the glas
 | Display | ST7701S RGB565 · **480×480** · GT911 touch |
 | IO expander | **NCA9555** (LCD / TP / ETH / GPIO_OUT) |
 | Optional ETH | CH390D (SPI) |
-| UI | Ten Hub themes + SPIFFS icons |
+| UI | Ten Hub themes + SPIFFS icons · **Settings → System info** |
 | Smart home | **Home Assistant MQTT Discovery** + command topics |
 | Default broker | `mqtt://homeassistant.local:1883` (mDNS; overridable on-device / NVS) |
 | Field bus | RS485 / Modbus helpers (`main/app`) |
@@ -44,6 +44,9 @@ Open-source panel firmware pre-tuned for Home Assistant: Hub LVGL UI on the glas
 | Connection troubleshooting | [docs/TROUBLESHOOTING_HA_MQTT.md](docs/TROUBLESHOOTING_HA_MQTT.md) |
 | Sample Lovelace dashboard | [docs/samples/ha_dashboard_sm43p.yaml](docs/samples/ha_dashboard_sm43p.yaml) |
 | Board pinout / schematics | [docs/BOARD_PINOUT.md](docs/BOARD_PINOUT.md) |
+| Settings → System info | [main/app/app_system_profile.h](main/app/app_system_profile.h) · [docs/SYSTEM_CONFIG_TABLE.md](docs/SYSTEM_CONFIG_TABLE.md) |
+| Add settings sub-pages | [docs/HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md](docs/HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md) |
+| Optimization roadmap | [docs/OPTIMIZATION_ROADMAP.md](docs/OPTIMIZATION_ROADMAP.md) |
 
 Anonymous Mosquitto template: [config/sdkconfig.ha_panel.defaults.example](config/sdkconfig.ha_panel.defaults.example)
 

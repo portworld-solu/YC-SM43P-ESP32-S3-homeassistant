@@ -1,4 +1,4 @@
-# 为什么觉得「esphome_ha 可以、融合原生反而不行」
+﻿# 为什么觉得「esphome_ha 可以、融合原生反而不行」
 
 > 总手册：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)（§3.6）
 
@@ -29,7 +29,7 @@
 
 （本机 `ha core info` → **port: 80**；经典文档写的 :8123 以 info 为准。）
 
-| | esphome_ha | this repository |
+| | esphome_ha | this repo |
 |--|------------|-------------------|
 | 协议 | `api:` / :6053 | MQTT Discovery / :1883 |
 | HA 设备类型 | ESPHome 集成 | MQTT 集成 |
@@ -90,7 +90,7 @@ mosquitto_sub -h 192.168.35.46 -p 1883 -u yangchenggong -P yangyunfang1234 -t '#
 
 | 角色 | 工程 | 协议 |
 |------|------|------|
-| 大屏中控 | **this repository** | MQTT :1883 |
+| 大屏中控 | **本仓库固件** | MQTT :1883 |
 | 外围节点 | **esphome_ha** | api :6053 |
 | 大脑 | HA Core :8123 + Mosquitto | — |
 

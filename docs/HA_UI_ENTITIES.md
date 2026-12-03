@@ -1,6 +1,6 @@
-# HA 界面：房间 / 区域 / 完整控制
+﻿# HA 界面：房间 / 区域 / 完整控制
 
-源码：`customer_sdk/components/cloud_wifi/src/wifi_ha_mqtt_client.c`  
+源码：`components/cloud_wifi/src/wifi_ha_mqtt_client.c`  
 设备 ID（默认）：稳定 **`sm43p-ha`**（`CONFIG_APP_HA_MQTT_DEVICE_ID`）。  
 多机部署再打开 `APP_HA_MQTT_DEVICE_ID_MAC_SUFFIX`。  
 若 HA 里还有 `sm43p-ha-f68550` 等带 MAC 的旧设备：删掉，保留/等待 `sm43p-ha`。

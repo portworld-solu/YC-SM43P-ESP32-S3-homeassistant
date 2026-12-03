@@ -100,6 +100,10 @@ esp_err_t app_modbus_write_single(uint8_t slave, uint16_t addr, uint16_t value, 
     if (err != ESP_OK) {
         return err;
     }
+    /* Empty bus (no slave) — rs485_transact still returns OK with len=0. */
+    if (rsp_len <= 0) {
+        return ESP_ERR_TIMEOUT;
+    }
     if (rsp_len < 8) {
         return ESP_ERR_INVALID_SIZE;
     }

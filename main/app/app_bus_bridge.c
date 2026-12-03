@@ -21,6 +21,8 @@
 
 #include "sdkconfig.h"
 
+#include <string.h>
+
 static const char *TAG = "bus_bridge";
 
 typedef enum {
@@ -42,6 +44,49 @@ static QueueHandle_t s_q;
 static TaskHandle_t s_task;
 static bool s_poll_en = true;
 static uint32_t s_poll_ms = 2000;
+
+/** No Modbus echo (normal on HA panel without RS485 gear). */
+static int s_soft_fail_streak;
+static TickType_t s_quiet_until;
+static TickType_t s_last_soft_log;
+
+static bool bus_is_soft_comm_err(esp_err_t err)
+{
+    return err == ESP_ERR_TIMEOUT || err == ESP_ERR_INVALID_SIZE || err == ESP_ERR_INVALID_RESPONSE ||
+           err == ESP_ERR_INVALID_CRC;
+}
+
+static bool bus_in_quiet_window(void)
+{
+    return s_quiet_until != 0 && xTaskGetTickCount() < s_quiet_until;
+}
+
+static void bus_note_soft_fail(const char *op, uint8_t slave, uint16_t addr, esp_err_t err)
+{
+    s_soft_fail_streak++;
+    TickType_t now = xTaskGetTickCount();
+    /* Log at most every 10s — avoid monitor flood while clicking widgets. */
+    if (s_last_soft_log == 0 || (now - s_last_soft_log) > pdMS_TO_TICKS(10000)) {
+        ESP_LOGW(TAG,
+                 "%s soft-fail slave=%u addr=0x%04X: %s (no Modbus slave? UI/HA still OK)",
+                 op ? op : "bus", (unsigned)slave, addr, esp_err_to_name(err));
+        s_last_soft_log = now;
+    }
+    /* After a few misses, pause writes/polls briefly so clicks stay snappy. */
+    if (s_soft_fail_streak == 3) {
+        s_quiet_until = now + pdMS_TO_TICKS(30000);
+        ESP_LOGI(TAG, "RS485 quiet 30s — skip Modbus until gear answers");
+    } else if (s_soft_fail_streak > 3 && !bus_in_quiet_window()) {
+        /* Quiet window expired but still failing — extend gently. */
+        s_quiet_until = now + pdMS_TO_TICKS(30000);
+    }
+}
+
+static void bus_note_ok(void)
+{
+    s_soft_fail_streak = 0;
+    s_quiet_until = 0;
+}
 
 static void refresh_cb(void *arg)
 {
@@ -68,30 +113,44 @@ static esp_err_t ensure_rs485(void)
 
 static void do_write(const bus_job_t *job)
 {
+    if (bus_in_quiet_window()) {
+        ESP_LOGD(TAG, "WR skipped (quiet) slave=%u addr=0x%04X", job->slave, job->addr);
+        return;
+    }
     esp_err_t err = ensure_rs485();
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "rs485 init: %s", esp_err_to_name(err));
-        hub_model_toast("RS485 未就绪");
-        (void)gui_task_post_lvgl(refresh_cb, NULL);
+        /* Hardware missing — do not toast every click (HA panel often has no RS485 load). */
+        bus_note_soft_fail("rs485", job->slave, job->addr, err);
         return;
     }
-    err = app_modbus_write_single(job->slave, job->addr, job->value, 800);
+    /* Shorter wait once we know the bus is empty. */
+    uint32_t tmo = (s_soft_fail_streak > 0) ? 250 : 800;
+    err = app_modbus_write_single(job->slave, job->addr, job->value, tmo);
     /* Health only — do not force full UI rebuild (tears MB edit page). */
     app_rs485_update_hub_health(err == ESP_OK, err == ESP_OK ? 95 : 15, false);
     if (err == ESP_OK) {
+        bus_note_ok();
         app_beep_pulse(40);
         ESP_LOGI(TAG, "WR slave=%u addr=0x%04X val=%u", job->slave, job->addr, job->value);
-    } else {
-        ESP_LOGW(TAG, "write fail: %s", esp_err_to_name(err));
-        hub_model_toast("总线写入失败");
-        (void)gui_task_post_lvgl(refresh_cb, NULL);
+        return;
     }
+    if (bus_is_soft_comm_err(err)) {
+        /* No slave / short frame — expected without field devices; never toast. */
+        bus_note_soft_fail("WR", job->slave, job->addr, err);
+        return;
+    }
+    ESP_LOGW(TAG, "write fail: %s", esp_err_to_name(err));
+    hub_model_toast("总线写入失败");
 }
 
 static void do_poll_one(int room, int slot)
 {
     const app_modbus_binding_t *b = app_modbus_map_find(room, slot);
     if (!b || !b->poll) {
+        return;
+    }
+    if (bus_in_quiet_window()) {
         return;
     }
     if (ensure_rs485() != ESP_OK) {
@@ -108,6 +167,9 @@ static void do_poll_one(int room, int slot)
 static void do_poll_all(void)
 {
     if (!s_poll_en) {
+        return;
+    }
+    if (bus_in_quiet_window()) {
         return;
     }
     if (ensure_rs485() != ESP_OK) {
