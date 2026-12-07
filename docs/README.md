@@ -25,4 +25,4 @@
 | [ARCHITECTURE_EN.md](./ARCHITECTURE_EN.md) | Firmware architecture |
 | [LAYERED_SDK.md](./LAYERED_SDK.md) | Component ownership |
 
-General Hub SDK (not HA-first): [YC-SM43P-ESP32-S3](https://github.com/portworld-solu/YC-SM43P-ESP32-S3).
+General Hub SDK (not HA-first): [YC-SM43P-ESP32-S3](https://github.com/portworld-solu/YC-SM43P-ESP32-S3-01).

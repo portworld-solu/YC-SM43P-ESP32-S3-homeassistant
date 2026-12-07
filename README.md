@@ -9,7 +9,7 @@ Open-source panel firmware pre-tuned for Home Assistant: Hub LVGL UI on the glas
 | Related repo | Role |
 |--------------|------|
 | **This repo** | HA-first product firmware (`device_id=sm43p-ha`, Bemfa off) |
-| [YC-SM43P-ESP32-S3](https://github.com/portworld-solu/YC-SM43P-ESP32-S3) | General Hub UI SDK (Bemfa / BLE optional) |
+| [YC-SM43P-ESP32-S3](https://github.com/portworld-solu/YC-SM43P-ESP32-S3-01) | General Hub UI SDK (Bemfa / BLE optional) |
 
 ---
 
@@ -144,4 +144,4 @@ YC-SM43P-ESP32-S3-homeassistant/
 See [LICENSE](LICENSE).
 
 - This repo: https://github.com/portworld-solu/YC-SM43P-ESP32-S3-homeassistant  
-- General SDK: https://github.com/portworld-solu/YC-SM43P-ESP32-S3  
+- General SDK: https://github.com/portworld-solu/YC-SM43P-ESP32-S3-01  
