@@ -1,4 +1,4 @@
-﻿# HA / MQTT 排障手册（本仓库）
+# HA / MQTT 排障手册（customer_ha_panel）
 
 以后再出现「浏览器打不开 / 面板连不上 HA / 超时重连」，按本文顺序查。  
 相关短文可作附录，**以本文为准**。
@@ -47,7 +47,7 @@ http://192.168.35.57:8123/     # 仅当 port: 8123
 ## 2. 本机一键探测
 
 ```powershell
-cd YC-SM43P-ESP32-S3-homeassistant\tools
+cd e:\show\lvglframe\customer_ha_panel\tools
 .\ha_lan_probe.ps1
 # 或指定主机：
 .\ha_lan_probe.ps1 -HaHost 192.168.35.57
@@ -103,7 +103,7 @@ E ha_mqtt: mqtt error uri=mqtt://192.168.35.46:1883 — TCP/TLS ...
 
 | 原因 | 处理 |
 |------|------|
-| 烧的是 `customer_sdk` 且 Bemfa 开着 | 改用 **本仓库固件** 编译烧录 |
+| 烧的是 `customer_sdk` 且 Bemfa 开着 | 改用 **`customer_ha_panel`** 编译烧录 |
 | sdkconfig 未关巴法 | `# CONFIG_APP_FEATURE_MQTT is not set` + `CONFIG_APP_FEATURE_HA_MQTT=y` |
 
 正确启动日志应类似：
@@ -130,8 +130,7 @@ HA 工程已默认关 BLE；避免巴法+HA 双 MQTT；必要时减 UI/功能。
 ### 3.6 「以前 esphome_ha 可以，融合面板反而不行」
 
 两条协议不同（`api:6053` vs MQTT `:1883`），但都依赖 **Core 在跑 + 网络可达**。  
-融合 SDK **不会**关掉 HA 的 80/1883。常见是：测错端口、URI 过期、或验收只盯浏览器。  
-详见 [WHY_ESPHOME_WORKED_PANEL_BLOCKED.md](./WHY_ESPHOME_WORKED_PANEL_BLOCKED.md)。
+融合 SDK **不会**关掉 HA 的 80/1883。常见是：测错端口、URI 过期、或验收只盯浏览器。
 
 ### 3.7 AHT20 / standby 日志
 
@@ -149,8 +148,8 @@ I hub_standby: enter low-power standby
 编辑（至少一处，建议 defaults + 当前 sdkconfig 一致）：
 
 ```text
-config/sdkconfig.ha_panel.defaults
-sdkconfig
+customer_ha_panel/config/sdkconfig.ha_panel.defaults
+customer_ha_panel/sdkconfig
 # 若误用 SDK 工程烧录，同步：
 customer_sdk/sdkconfig
 ```
@@ -165,7 +164,6 @@ CONFIG_APP_HA_MQTT_DEVICE_ID="sm43p-ha"
 ```
 
 ```powershell
-cd YC-SM43P-ESP32-S3-homeassistant
 idf.py reconfigure build flash monitor
 ```
 
@@ -189,7 +187,7 @@ idf.py reconfigure build flash monitor
 |------|------|------|------|
 | 2026-11-05 | 浏览器打不开；8123 FAIL；1883 后通 | UI 在 **:80**，误测 8123 | 用 `http://IP/`；`ha core info` → port |
 | 2026-11-05 | Observer Healthy，以为 MQTT 好了 | 4357 ≠ 1883 | 装/开 Mosquitto，测 1883 |
-| 2026-11-06 | `bemfa_mqtt` + heap 耗尽 | 烧了巴法工程 | 改烧本仓库固件，关 Bemfa |
+| 2026-11-06 | `bemfa_mqtt` + heap 耗尽 | 烧了巴法工程 | 改 `customer_ha_panel`，关 Bemfa |
 | 2026-11-06 | `ha_mqtt` timeout → `.46` | HA 迁到 `192.168.3.136`，面板在 `.35` | 同网段；后 HA 回到 `.57`，URI 改为 `.57` |
 | 2026-11-06 | 日志已提示 URI=`.46` 仍超时 | 固件未改 IP / 未重烧 | URI=`mqtt://192.168.35.57:1883` 后 flash |
 
@@ -200,11 +198,7 @@ idf.py reconfigure build flash monitor
 | 文档 | 用途 |
 |------|------|
 | **本文** | 排障总手册 |
-| [HA_MQTT_SUBNET_FIX.md](./HA_MQTT_SUBNET_FIX.md) | 跨网段专题 |
+| [HA_MQTT_SUBNET_FIX.md](./HA_MQTT_SUBNET_FIX.md) | 跨网段 |
 | [HA_UI_ENTITIES.md](./HA_UI_ENTITIES.md) | Discovery 实体列表 |
-| [MQTT_CONNECT_FIX.md](./MQTT_CONNECT_FIX.md) | 早期探测笔记 |
-| [HA_CORE_8123_DEEP_ANALYSIS.md](./HA_CORE_8123_DEEP_ANALYSIS.md) | port 80 更正过程 |
-| [WHY_ESPHOME_WORKED_PANEL_BLOCKED.md](./WHY_ESPHOME_WORKED_PANEL_BLOCKED.md) | 与 ESPHome 路径对比 |
-| [ANALYSIS_AND_DESIGN.md](./ANALYSIS_AND_DESIGN.md) | 工程设计 |
 
 工具：`tools/ha_lan_probe.ps1` · `tools/mqtt_smoke_sub.ps1`

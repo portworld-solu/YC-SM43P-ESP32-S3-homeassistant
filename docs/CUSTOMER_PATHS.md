@@ -14,12 +14,10 @@ This page helps you pick the right guide. The panel is an **HA MQTT device** (no
 | 集成商 / 电工 / 轻度折腾 | 会改配置、YAML、烧录工具 | [GUIDE_L1_INTEGRATOR.md](./GUIDE_L1_INTEGRATOR.md) | 改 Broker IP、device_id、Dashboard、多机部署 |
 | 固件 / 产品开发者 | ESP-IDF、C、可改源码 | [GUIDE_L2_DEVELOPER.md](./GUIDE_L2_DEVELOPER.md) | 改 UI/Modbus/Discovery、产品化、分支维护 |
 
-产品分析与优化路线：[OPTIMIZATION_ROADMAP.md](./OPTIMIZATION_ROADMAP.md)  
 **动态 Broker（勿写死 IP）**：[HA_MQTT_DYNAMIC_BROKER.md](./HA_MQTT_DYNAMIC_BROKER.md)  
 **浏览器没效果**：[VERIFY_HA_BROWSER.md](./VERIFY_HA_BROWSER.md)  
 实体说明：[HA_UI_ENTITIES.md](./HA_UI_ENTITIES.md)  
-连不上时：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)  
-系统信息 / 配置表：[SYSTEM_CONFIG_TABLE.md](./SYSTEM_CONFIG_TABLE.md) · 仿写设置子页：[HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md](./HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md)
+连不上时：[TROUBLESHOOTING_HA_MQTT.md](./TROUBLESHOOTING_HA_MQTT.md)
 
 ---
 

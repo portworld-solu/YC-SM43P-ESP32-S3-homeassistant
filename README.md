@@ -46,7 +46,6 @@ Open-source panel firmware pre-tuned for Home Assistant: Hub LVGL UI on the glas
 | Board pinout / schematics | [docs/BOARD_PINOUT.md](docs/BOARD_PINOUT.md) |
 | Settings → System info | [main/app/app_system_profile.h](main/app/app_system_profile.h) · [docs/SYSTEM_CONFIG_TABLE.md](docs/SYSTEM_CONFIG_TABLE.md) |
 | Add settings sub-pages | [docs/HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md](docs/HOWTO_ADD_SETTINGS_SYSTEM_PAGE.md) |
-| Optimization roadmap | [docs/OPTIMIZATION_ROADMAP.md](docs/OPTIMIZATION_ROADMAP.md) |
 
 Anonymous Mosquitto template: [config/sdkconfig.ha_panel.defaults.example](config/sdkconfig.ha_panel.defaults.example)
 

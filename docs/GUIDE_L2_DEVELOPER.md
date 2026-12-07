@@ -1,16 +1,16 @@
-﻿# L2 — 开发者指南（可完全自制）
+# L2 — 开发者指南（可完全自制）
 
 **Audience:** firmware engineers, product teams customizing SM43P + HA.  
 **Goal:** own the stack — UI, MQTT Discovery, Modbus, product SKUs.
 
-总览：[CUSTOMER_PATHS.md](./CUSTOMER_PATHS.md) · 设计：[ANALYSIS_AND_DESIGN.md](./ANALYSIS_AND_DESIGN.md) · 优化：[OPTIMIZATION_ROADMAP.md](./OPTIMIZATION_ROADMAP.md)
+总览：[CUSTOMER_PATHS.md](./CUSTOMER_PATHS.md)
 
 ---
 
 ## 1. 仓库关系（已解耦）
 
 ```text
-YC-SM43P-ESP32-S3-homeassistant/   ← 自包含 HA 产品工程
+customer_ha_panel/                 ← 自包含 HA 产品工程
 ├── config/sdkconfig.ha_panel.defaults
 ├── components/board_bsp|cloud_wifi|hub_core|…
 ├── main/  ui/  spiffs_image/  cmake/  tools/
@@ -19,7 +19,7 @@ YC-SM43P-ESP32-S3-homeassistant/   ← 自包含 HA 产品工程
 customer_sdk/                      ← 通用 SDK（独立产品线，非构建依赖）
 ```
 
-- **日常改动**直接改本仓库。  
+- **日常改动**直接改 `customer_ha_panel/`。  
 - 需要吸收通用 SDK 修复时，再跑 `scripts/sync_from_customer_sdk.ps1`（会覆盖本地副本；`sdkconfig.ha_panel.defaults` 不会被覆盖）。
 
 ---
@@ -27,7 +27,7 @@ customer_sdk/                      ← 通用 SDK（独立产品线，非构建�
 ## 2. 构建
 
 ```powershell
-cd YC-SM43P-ESP32-S3-homeassistant
+cd customer_ha_panel
 # 需 ESP-IDF 5.5.x，目标 esp32s3
 idf.py set-target esp32s3
 idf.py reconfigure build

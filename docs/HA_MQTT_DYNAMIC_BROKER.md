@@ -86,7 +86,7 @@ ha_mqtt: mDNS query 'homeassistant' failed ...
 
 ## 与固定 IP 文档的关系
 
-旧文 [HA_MQTT_SUBNET_FIX.md](./HA_MQTT_SUBNET_FIX.md) 仍适用于「面板 .35、HA .3」跨网段：  
+跨网段说明见 [HA_MQTT_SUBNET_FIX.md](./HA_MQTT_SUBNET_FIX.md)（面板与 HA 必须同网段）：  
 **动态发现不能跨二层网段**；必须先让面板与 HA 同网，再靠 mDNS/NVS。
 
 ## CH390 / Discovery 突发（SPI 以太网）
